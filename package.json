@@ -1,0 +1,17 @@
+{
+  "name": "korea-daigou",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "xlsx": "^0.18.5"
+  }
+}

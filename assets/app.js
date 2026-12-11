@@ -5,7 +5,7 @@
   'use strict';
   var C = window.DaigouCore;
   var CFG = window.DAIGOU_CONFIG || {};
-  var App = window.App = { views: {}, C: C, VERSION: CFG.VERSION || C.VERSION };
+  var App = window.App = { views: {}, VERSION: CFG.VERSION || C.VERSION };
 
   /* ---------------- 安全的 localStorage ---------------- */
 

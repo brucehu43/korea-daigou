@@ -84,12 +84,16 @@ function gasAdapter_() {
       var info = sheetInfo_(name);
       var start = info.sheet.getLastRow() + 1;
       var values = rows.map(function (r, i) { r._r = start + i; return rowToValues_(info.headers, r); });
-      info.sheet.getRange(start, 1, values.length, info.headers.length).setValues(values);
+      var rg = info.sheet.getRange(start, 1, values.length, info.headers.length);
+      rg.setNumberFormat('@'); // 新增的列也維持純文字，避免「01」被當成數字
+      rg.setValues(values);
     },
     updateRows: function (name, rows) {
       var info = sheetInfo_(name);
       rows.forEach(function (r) {
-        info.sheet.getRange(r._r, 1, 1, info.headers.length).setValues([rowToValues_(info.headers, r)]);
+        var rg = info.sheet.getRange(r._r, 1, 1, info.headers.length);
+        rg.setNumberFormat('@');
+        rg.setValues([rowToValues_(info.headers, r)]);
       });
     },
     deleteRow: function (name, r) { sheetInfo_(name).sheet.deleteRow(r); },

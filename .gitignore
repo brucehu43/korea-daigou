@@ -3,3 +3,4 @@ tests/out/
 claude-runs/
 *.log
 .private/
+run-claude.sh
